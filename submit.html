@@ -80,7 +80,7 @@
       <li><a href="submit.html" aria-current="page"><span>등록·홍보</span><span class="en">Submit &amp; Advertise</span></a></li>
     </ul>
     <div class="mm-cta">
-      <a class="btn btn--accent" href="#form">접수 양식 (시연)</a>
+      <a class="btn btn--accent" href="#form">접수 양식</a>
     </div>
   </div>
 </nav>
@@ -110,7 +110,7 @@
       <a href="#advertise">04 유료 홍보</a>
       <a href="#payment">05 입금·세금계산서</a>
       <a href="#faq">06 자주 묻는 질문</a>
-      <a href="#form">07 접수 양식 (시연)</a>
+      <a href="#form">07 접수 양식</a>
     </div>
   </div>
 
@@ -555,23 +555,34 @@
     </div>
   </section>
 
-  <!-- 07 접수 양식 (시연) -->
+  <!-- 07 온라인 접수 양식 -->
   <section class="p-section" id="form" aria-labelledby="s7-title" style="padding-bottom:20px;">
     <div class="wrap">
       <header class="sec-head">
         <div>
-          <p class="sec-label">07 <span class="sec-count">Form · Demo</span></p>
-          <h2 class="sec-title" id="s7-title">접수 양식 미리보기</h2>
-          <p class="sec-sub">온라인 접수 양식은 준비 중입니다. 지금은 press@forarts.kr 메일로 접수해 주세요. 아래 양식은 시연용으로, 어디에도 전송·저장되지 않습니다.</p>
+          <p class="sec-label">07 <span class="sec-count">Form · Submission</span></p>
+          <h2 class="sec-title" id="s7-title">온라인 접수 양식</h2>
+          <p class="sec-sub">아래 양식에 전시·보도자료 정보를 입력해 제출하시면 press@forarts.kr로 접수됩니다. 편집부가 확인한 뒤 회신드립니다.</p>
         </div>
       </header>
 
-      <form class="demo-form" data-demo-form data-demo-message="시연용 폼입니다. 지금은 press@forarts.kr 메일로 접수해 주세요. 입력하신 내용은 저장되지 않았습니다." data-reset>
+      <div class="form-success" id="submit-success" role="status" aria-live="polite" hidden>
+        <strong>접수 완료</strong>
+        <span>접수가 완료되었습니다. 편집부 확인 후 press@forarts.kr에서 회신드립니다.</span>
+      </div>
+
+      <form class="submit-form" action="https://formsubmit.co/press@forarts.kr" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="[포아츠 전시등록] 신규 접수 알림">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_next" value="https://forarts.kr/submit.html?submitted=1#form">
+
         <div class="form-head">
           <h3>전시 · 보도자료 접수</h3>
-          <span class="form-tag">시연용 · DEMO</span>
+          <span class="form-tag">온라인 접수</span>
         </div>
-        <p class="form-note-top">항목을 채우고 ‘접수 내용 확인’을 눌러 보세요. 실제 전송은 이루어지지 않습니다.</p>
+        <p class="form-note-top">필수 항목(*)을 모두 채우고 아래 ‘전시 · 보도자료 접수하기’를 눌러 주세요. 제출된 내용은 press@forarts.kr로 전송됩니다.</p>
 
         <div class="form-grid">
           <div class="field field--full">
@@ -605,6 +616,7 @@
           <div class="field">
             <label for="f-email">담당자 이메일 <em>*</em></label>
             <input id="f-email" name="email" type="email" placeholder="name@example.com" required>
+            <small>등록 완료 후 게시된 포아츠 페이지 링크를 이 이메일로 보내드립니다.</small>
           </div>
           <div class="field field--full">
             <label for="f-desc">소개 · 보도자료 요약</label>
@@ -612,8 +624,9 @@
             <small>확인되지 않은 수치나 과장 표현은 편집부가 정리해 회신드립니다.</small>
           </div>
           <div class="field field--full">
-            <label for="f-link">도판 링크</label>
-            <input id="f-link" name="link" type="text" placeholder="드라이브 · 웹하드 링크 (무크롭 원본, 장변 1,600px 이상)">
+            <label for="f-attachment">포스터 및 홍보물 이미지</label>
+            <input id="f-attachment" type="file" name="attachment" accept="image/jpeg,image/png,image/webp,application/pdf">
+            <small>JPG · PNG · WEBP · PDF, 5MB 이하 (여러 장·고화질 원본은 press@forarts.kr 메일로 보내주세요.)</small>
           </div>
           <div class="field">
             <label for="f-receipt">증빙 종류</label>
@@ -629,14 +642,14 @@
             <label for="f-evidence">현금영수증 번호 · 사업자등록번호</label>
             <input id="f-evidence" name="evidence" type="text" placeholder="현금영수증 번호 또는 사업자등록번호">
           </div>
-          <p class="form-note-top" style="margin-top:-2px;">현금영수증(소득공제·지출증빙) 또는 전자세금계산서 발행이 가능합니다. 메일로 전시 정보를 접수하실 때 필요한 증빙 종류(현금영수증 번호 또는 사업자등록증·이메일)를 함께 적어 주세요.</p>
+          <p class="form-note-top" style="margin-top:-2px;">현금영수증(소득공제·지출증빙) 또는 전자세금계산서 발행이 가능합니다. 전시 정보를 접수하실 때 필요한 증빙 종류(현금영수증 번호 또는 사업자등록증·이메일)를 함께 적어 주세요.</p>
           <label class="check-line" for="f-agree">
             <input id="f-agree" name="agree" type="checkbox" required>
-            <span>이미지 게재 허락을 확인했으며, 이 양식이 시연용으로 실제 전송·저장되지 않는다는 점을 이해합니다.</span>
+            <span>이미지 게재 허락 및 개인정보(접수·회신 목적) 수집·이용에 동의합니다.</span>
           </label>
           <div class="form-actions">
-            <p class="form-note">지금은 press@forarts.kr 메일로 접수해 주세요.</p>
-            <button class="btn btn--accent" type="submit">접수 내용 확인 (시연)</button>
+            <p class="form-note">제출 후 편집부 확인을 거쳐 press@forarts.kr에서 회신드립니다.</p>
+            <button class="btn btn--accent" type="submit">전시 · 보도자료 접수하기</button>
           </div>
         </div>
       </form>

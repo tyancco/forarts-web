@@ -3,7 +3,7 @@
    - 모바일 메뉴
    - 아카이브 클라이언트 필터 (유형 × 지역)
    - 기사 도판 뷰어 (비율 전환 + 라이트박스)
-   - 시연용 폼 토스트
+   - 안내 폼 토스트(뉴스레터 등 data-demo-form 전용)
    ========================================================= */
 (function () {
   'use strict';
@@ -192,7 +192,9 @@
     if (initial) setActive(initial);
   }
 
-  /* ---------- 5. 시연용 폼 ---------- */
+  /* ---------- 5. 데모 폼 (뉴스레터 등 [data-demo-form] 전용) ----------
+     submit.html의 접수 양식에는 data-demo-form을 붙이지 않으므로
+     실제 FormSubmit POST로 전송된다. ---------- */
   function initDemoForms() {
     $$('[data-demo-form]').forEach(function (form) {
       form.addEventListener('submit', function (e) {
@@ -209,5 +211,21 @@
     initArchiveFilter();
     initViewer();
     initDemoForms();
+    initSubmitNotice();
   });
+
+  /* ---------- 6. 접수 완료 안내 배너 (?submitted=1) ---------- */
+  function initSubmitNotice() {
+    var notice = document.getElementById('submit-success');
+    if (!notice) return;
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('submitted') !== '1') return;
+    notice.hidden = false;
+    var formSection = document.getElementById('form');
+    if (formSection) {
+      var align = function () { formSection.scrollIntoView({ block: 'start' }); };
+      if (document.readyState === 'complete') align();
+      else window.addEventListener('load', align);
+    }
+  }
 })();
