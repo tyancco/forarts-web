@@ -186,7 +186,7 @@
       notice.id = 'newsletter-success';
       notice.setAttribute('role', 'status');
       notice.setAttribute('aria-live', 'polite');
-      notice.textContent = '구독 신청이 접수되었습니다. 매주 월요일 아침 press@forarts.kr에서 보내드립니다.';
+      notice.textContent = '구독 신청이 접수되었습니다. 주 2회 press@forarts.kr에서 보내드립니다.';
       var anchor = section.querySelector('.nl-note') || section.querySelector('.nl-form');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(notice, anchor.nextSibling);
       else section.appendChild(notice);

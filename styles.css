@@ -2895,3 +2895,41 @@ summary:focus-visible {
   .more-ex-item a.has-thumb .me-title { grid-column: 2; grid-row: 2; }
   .more-ex-item a.has-thumb .me-tag { grid-column: 3; grid-row: 1 / span 2; }
 }
+
+/* =========================================================
+   CATEGORY PAGES + HOME COMPACT (2026-12-29)
+   ========================================================= */
+.newsletter--lead { margin-top: 34px; }
+.news-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 26px;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.news-card .kicker { margin-bottom: 4px; }
+.news-card h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -.012em;
+  margin: 4px 0 6px;
+}
+.news-card h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+.news-card .nc-deck { font-size: 13.5px; line-height: 1.66; color: var(--muted); }
+.news-card .news-sources { margin-top: 10px; }
+
+@media (max-width: 960px) {
+  .news-cards { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 680px) {
+  .newsletter--lead { margin-top: 26px; }
+}

@@ -11,9 +11,13 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | 홈 (이달의 전시, 공모, 뉴스, 캘린더, 아카이브) |
+| `index.html` | 홈 (리드, 뉴스레터 구독, 카테고리별 대표 이슈 3건, 아카이브, 등록 CTA) |
+| `exhibitions.html` | 전시 전체 (진행 중·개막 예정·종료 17건 + 경남 곳곳 6건, 지역 필터) |
+| `calls.html` | 공모·지원 전체 (3건, 타이포그래피 썸네일) |
+| `news.html` | 미술계 뉴스·소식 전체 (4건) |
+| `calendar.html` | 경남도민일보 문화예술달력 (8건) |
 | `article.html` | 기사형 전시 상세 |
 | `archive.html` | 전시·공모 아카이브 |
 | `submit.html` | 전시 등록·보도자료 접수 및 유료 홍보 안내 |
-| `assets/posters/`, `assets/brand/` | 전시 포스터·브랜드 이미지 |
+| `assets/posters/`, `assets/brand/` | 전시 포스터·공모 타이포그래피 썸네일·브랜드 이미지 |
 | `robots.txt`, `sitemap.xml` | 검색엔진 색인 |
