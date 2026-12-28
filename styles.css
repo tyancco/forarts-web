@@ -1494,6 +1494,19 @@ summary:focus-visible {
 .nl-form input::placeholder { color: var(--muted-2); }
 .nl-form .btn { border-radius: 0 2px 2px 0; padding: 14px 22px; }
 .nl-note { margin-top: 9px; font-size: 12px; color: var(--muted-2); }
+.nl-success {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: 1px solid #b7d3bd;
+  border-left: 4px solid #2f7d4f;
+  background: #edf6ef;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1f4a32;
+  overflow-wrap: anywhere;
+}
+.nl-success[hidden] { display: none; }
 
 .footer {
   margin-top: 0;
@@ -2498,32 +2511,6 @@ summary:focus-visible {
   font-size: 14px;
   color: var(--muted);
 }
-
-/* =========================================================
-   TOAST
-   ========================================================= */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 26px;
-  z-index: 400;
-  max-width: min(92vw, 580px);
-  padding: 13px 20px;
-  background: var(--ink);
-  color: #fff;
-  border-left: 3px solid var(--accent);
-  border-radius: 2px;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.5;
-  text-align: center;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
-  opacity: 0;
-  transform: translate(-50%, 14px);
-  pointer-events: none;
-  transition: opacity .2s, transform .2s;
-}
-.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 /* =========================================================
    RESPONSIVE

@@ -3,7 +3,8 @@
    - 모바일 메뉴
    - 아카이브 클라이언트 필터 (유형 × 지역)
    - 기사 도판 뷰어 (비율 전환 + 라이트박스)
-   - 안내 폼 토스트(뉴스레터 등 data-demo-form 전용)
+   - 뉴스레터 구독 완료 안내 (?subscribed=1)
+   - 접수 완료 안내 배너 (?submitted=1)
    ========================================================= */
 (function () {
   'use strict';
@@ -40,29 +41,7 @@
     setOpen(false);
   }
 
-  /* ---------- 2. 토스트 ---------- */
-  var toastTimer = null;
-  function showToast(message) {
-    var el = document.getElementById('app-toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'app-toast';
-      el.className = 'toast';
-      el.setAttribute('role', 'status');
-      el.setAttribute('aria-live', 'polite');
-      document.body.appendChild(el);
-    }
-    el.textContent = message;
-    el.classList.remove('is-visible');
-    void el.offsetWidth;
-    el.classList.add('is-visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () {
-      el.classList.remove('is-visible');
-    }, 5200);
-  }
-
-  /* ---------- 3. 아카이브 필터 ---------- */
+  /* ---------- 2. 아카이브 필터 ---------- */
   function initArchiveFilter() {
     var wrap = $('[data-archive]');
     if (!wrap) return;
@@ -114,7 +93,7 @@
     apply();
   }
 
-  /* ---------- 4. 기사 도판 뷰어 ---------- */
+  /* ---------- 3. 기사 도판 뷰어 ---------- */
   function initViewer() {
     var viewer = $('[data-viewer]');
     if (!viewer) return;
@@ -192,29 +171,38 @@
     if (initial) setActive(initial);
   }
 
-  /* ---------- 5. 데모 폼 (뉴스레터 등 [data-demo-form] 전용) ----------
-     submit.html의 접수 양식에는 data-demo-form을 붙이지 않으므로
-     실제 FormSubmit POST로 전송된다. ---------- */
-  function initDemoForms() {
-    $$('[data-demo-form]').forEach(function (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var msg = form.getAttribute('data-demo-message') || '시연용 폼입니다. 지금은 press@forarts.kr 메일로 접수해 주세요.';
-        showToast(msg);
-        if (form.hasAttribute('data-reset')) form.reset();
-      });
-    });
+  /* ---------- 4. 뉴스레터 구독 완료 안내 (?subscribed=1) ----------
+     FormSubmit에서 _next로 돌아오면 #newsletter의 구독 폼 아래에 접수 안내 문구를 표시한다. ---------- */
+  function initNewsletterNotice() {
+    var section = document.getElementById('newsletter');
+    if (!section) return;
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('subscribed') !== '1') return;
+
+    var notice = section.querySelector('.nl-success');
+    if (!notice) {
+      notice = document.createElement('p');
+      notice.className = 'nl-success';
+      notice.id = 'newsletter-success';
+      notice.setAttribute('role', 'status');
+      notice.setAttribute('aria-live', 'polite');
+      notice.textContent = '구독 신청이 접수되었습니다. 매주 월요일 아침 press@forarts.kr에서 보내드립니다.';
+      var anchor = section.querySelector('.nl-note') || section.querySelector('.nl-form');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(notice, anchor.nextSibling);
+      else section.appendChild(notice);
+    }
+    notice.hidden = false;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     initMobileMenu();
     initArchiveFilter();
     initViewer();
-    initDemoForms();
+    initNewsletterNotice();
     initSubmitNotice();
   });
 
-  /* ---------- 6. 접수 완료 안내 배너 (?submitted=1) ---------- */
+  /* ---------- 5. 접수 완료 안내 배너 (?submitted=1) ---------- */
   function initSubmitNotice() {
     var notice = document.getElementById('submit-success');
     if (!notice) return;
