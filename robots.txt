@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://forarts.kr/sitemap.xml
