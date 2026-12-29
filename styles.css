@@ -1507,6 +1507,12 @@ summary:focus-visible {
   overflow-wrap: anywhere;
 }
 .nl-success[hidden] { display: none; }
+.nl-success--error {
+  border-color: #e3b7b7;
+  border-left-color: #b23c3c;
+  background: #fbeeee;
+  color: #7a2323;
+}
 
 .footer {
   margin-top: 0;

@@ -3,7 +3,7 @@
    - 모바일 메뉴
    - 아카이브 클라이언트 필터 (유형 × 지역)
    - 기사 도판 뷰어 (비율 전환 + 라이트박스)
-   - 뉴스레터 구독 완료 안내 (?subscribed=1)
+   - 뉴스레터 구독 폼 (Apps Script 웹앱 제출 + 완료 안내)
    - 접수 완료 안내 배너 (?submitted=1)
    ========================================================= */
 (function () {
@@ -171,34 +171,68 @@
     if (initial) setActive(initial);
   }
 
-  /* ---------- 4. 뉴스레터 구독 완료 안내 (?subscribed=1) ----------
-     FormSubmit에서 _next로 돌아오면 #newsletter의 구독 폼 아래에 접수 안내 문구를 표시한다. ---------- */
-  function initNewsletterNotice() {
-    var section = document.getElementById('newsletter');
-    if (!section) return;
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('subscribed') !== '1') return;
+  /* ---------- 4. 뉴스레터 구독 폼 (Google Apps Script 웹앱 → Google 시트 누적) ----------
+     form을 fetch(mode:'no-cors')로 웹앱에 보내고, 결과에 따라 완료/실패 문구를 보여준다.
+     자바스크립트가 동작하지 않으면 form의 action으로 곧바로 POST되어 웹앱의 안내 페이지가 뜬다. ---------- */
+  function initNewsletterForm() {
+    var forms = $$('form[data-nl-form]');
+    if (!forms.length) return;
 
-    var notice = section.querySelector('.nl-success');
-    if (!notice) {
-      notice = document.createElement('p');
-      notice.className = 'nl-success';
-      notice.id = 'newsletter-success';
-      notice.setAttribute('role', 'status');
-      notice.setAttribute('aria-live', 'polite');
-      notice.textContent = '구독 신청이 접수되었습니다. 주 2회 press@forarts.kr에서 보내드립니다.';
-      var anchor = section.querySelector('.nl-note') || section.querySelector('.nl-form');
-      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(notice, anchor.nextSibling);
-      else section.appendChild(notice);
-    }
-    notice.hidden = false;
+    var SUCCESS_TEXT = '구독 신청이 완료됐습니다. 주 2회 뉴스레터로 찾아뵙겠습니다.';
+    var ERROR_TEXT = '구독 신청을 보내지 못했습니다. 잠시 후 다시 시도하시거나 press@forarts.kr로 구독을 요청해 주세요.';
+
+    forms.forEach(function (form) {
+      var button = form.querySelector('button[type="submit"]');
+      var status = document.getElementById('newsletter-status') || (form.parentNode && form.parentNode.querySelector('[data-nl-status]'));
+      var label = button ? button.textContent : '';
+
+      function setStatus(message, isError) {
+        if (!status) return;
+        status.textContent = message;
+        status.classList.toggle('nl-success--error', !!isError);
+        status.hidden = false;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.getAttribute('data-sending') === '1') return;
+
+        var emailInput = form.querySelector('input[name="email"]');
+        if (emailInput && !emailInput.checkValidity()) {
+          emailInput.reportValidity();
+          return;
+        }
+
+        var viaInput = form.querySelector('input[name="via"]');
+        var sourceInput = form.querySelector('input[name="source"]');
+        if (viaInput) viaInput.value = 'js';
+        if (sourceInput) sourceInput.value = window.location.host + window.location.pathname;
+
+        form.setAttribute('data-sending', '1');
+        if (button) { button.disabled = true; button.textContent = '신청 중...'; }
+        if (status) status.hidden = true;
+
+        fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors', keepalive: true })
+          .then(function () {
+            setStatus(SUCCESS_TEXT, false);
+            form.reset();
+          })
+          .catch(function () {
+            setStatus(ERROR_TEXT, true);
+          })
+          .then(function () {
+            form.removeAttribute('data-sending');
+            if (button) { button.disabled = false; button.textContent = label; }
+          });
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     initMobileMenu();
     initArchiveFilter();
     initViewer();
-    initNewsletterNotice();
+    initNewsletterForm();
     initSubmitNotice();
   });
 
