@@ -16,7 +16,8 @@
 | `calls.html` | 공모·지원 전체 (3건, 타이포그래피 썸네일) |
 | `news.html` | 미술계 뉴스·소식 전체 (4건) |
 | `calendar.html` | 경남도민일보 문화예술달력 (8건) |
-| `article.html` | 기사형 전시 상세 |
+| `posts/{slug}.html` | 전시·공모·뉴스 개별 상세 페이지 33건 (아트허브식 고유 URL · 개요 표 · 공식 출처 · 링크 복사 · 이전/다음 글 · 뉴스레터 폼) |
+| `article.html` | `posts/moonshin-life.html`로 이동하는 리다이렉트 (구주소 보존) |
 | `archive.html` | 전시·공모 아카이브 |
 | `submit.html` | 전시 등록·보도자료 접수 및 유료 홍보 안내 |
 | `assets/posters/`, `assets/brand/` | 전시 포스터·공모 타이포그래피 썸네일·브랜드 이미지 |

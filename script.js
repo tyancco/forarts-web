@@ -5,6 +5,7 @@
    - 기사 도판 뷰어 (비율 전환 + 라이트박스)
    - 뉴스레터 구독 폼 (Apps Script 웹앱 제출 + 완료 안내)
    - 접수 완료 안내 배너 (?submitted=1)
+   - 상세 페이지 링크 복사 + 토스트
    ========================================================= */
 (function () {
   'use strict';
@@ -234,6 +235,7 @@
     initViewer();
     initNewsletterForm();
     initSubmitNotice();
+    initCopyLink();
   });
 
   /* ---------- 5. 접수 완료 안내 배너 (?submitted=1) ---------- */
@@ -249,5 +251,61 @@
       if (document.readyState === 'complete') align();
       else window.addEventListener('load', align);
     }
+  }
+
+  /* ---------- 6. 상세 페이지 링크 복사 (data-copy-link + #toast) ---------- */
+  function initCopyLink() {
+    var buttons = $$('[data-copy-link]');
+    if (!buttons.length) return;
+
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () {
+        toast.classList.remove('is-visible');
+      }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      return new Promise(function (resolve, reject) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(area);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      });
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+      }
+      return fallbackCopy(text);
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var url = btn.getAttribute('data-copy-link') || window.location.href;
+        copyText(url).then(function () {
+          showToast('링크가 복사됐어요!');
+          btn.classList.add('is-copied');
+          window.setTimeout(function () { btn.classList.remove('is-copied'); }, 1600);
+        }).catch(function () {
+          showToast('링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.');
+        });
+      });
+    });
   }
 })();
