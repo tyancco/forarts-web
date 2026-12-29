@@ -643,7 +643,7 @@ summary:focus-visible {
 .plate--sm .plate__mat::after { width: 8px; height: 8px; }
 .plate--sm .plate__mat::before { top: 6px; left: 6px; }
 .plate--sm .plate__mat::after { bottom: 6px; right: 6px; }
-/* 실제 보도자료 이미지를 넣을 때: 비율 유지, 무크롭 */
+/* 실제 보도자료 이미지 스타일 */
 .plate__img {
   width: 100%;
   height: 100%;
