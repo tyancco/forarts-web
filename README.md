@@ -21,4 +21,5 @@
 | `archive.html` | 전시·공모 아카이브 |
 | `submit.html` | 전시 등록·보도자료 접수 및 유료 홍보 안내 |
 | `assets/posters/`, `assets/brand/` | 전시 포스터·공모 타이포그래피 썸네일·브랜드 이미지 |
+| `script.js` | 공통 스크립트 (모바일 메뉴, 아카이브 필터, 이미지 뷰어, 헤더·푸터 날짜·계절 자동 표시: 접속 시점 Asia/Seoul 기준) |
 | `robots.txt`, `sitemap.xml` | 검색엔진 색인 |
