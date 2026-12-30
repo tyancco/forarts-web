@@ -15,7 +15,7 @@
 | `exhibitions.html` | 전시 전체 (진행 중·개막 예정·종료 17건 + 경남 곳곳 6건, 지역 필터) |
 | `calls.html` | 공모·지원 전체 (3건, 타이포그래피 썸네일) |
 | `news.html` | 미술계 뉴스·소식 전체 (4건) |
-| `calendar.html` | 경남도민일보 문화예술달력 (8건) |
+| `calendar.html` | 문화예술 달력 (8건) |
 | `posts/{slug}.html` | 전시·공모·뉴스 개별 상세 페이지 33건 (아트허브식 고유 URL · 개요 표 · 공식 출처 · 링크 복사 · 이전/다음 글 · 뉴스레터 폼) |
 | `article.html` | `posts/moonshin-life.html`로 이동하는 리다이렉트 (구주소 보존) |
 | `archive.html` | 전시·공모 아카이브 |
