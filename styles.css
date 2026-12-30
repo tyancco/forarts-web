@@ -601,7 +601,7 @@ summary:focus-visible {
 .src--ig::before { background: var(--accent); }
 .src--official::before { background: var(--ink); }
 
-/* ---------- PLATE (도판 프레임) ---------- */
+/* ---------- PLATE (이미지 프레임) ---------- */
 .plate { margin: 0; display: block; }
 .plate__canvas {
   --ratio: 4 / 3;
@@ -2852,7 +2852,7 @@ summary:focus-visible {
 }
 
 /* =========================================================
-   v2.1 · 공식 포스터 도판 · 브랜드 로고 · 사업자 정보
+   v2.1 · 공식 포스터 이미지 · 브랜드 로고 · 사업자 정보
    ========================================================= */
 .plate__canvas:has(.plate__mat--filled) { padding-top: clamp(20px, 3.2%, 30px); padding-bottom: clamp(22px, 3.4%, 34px); }
 .plate--sm .plate__canvas:has(.plate__mat--filled) { padding-top: 17px; padding-bottom: 8px; padding-left: 8px; padding-right: 8px; }
