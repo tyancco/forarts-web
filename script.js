@@ -230,6 +230,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initSiteDate();
     initMobileMenu();
     initArchiveFilter();
     initViewer();
@@ -237,6 +238,50 @@
     initSubmitNotice();
     initCopyLink();
   });
+
+  /* ---------- 7. 헤더 날짜·계절 자동 표시 (한국 시간 Asia/Seoul 기준) ---------- */
+  function initSiteDate() {
+    var seasonEls = $$('[data-site-season]');
+    var dateEls = $$('[data-site-date]');
+    if (!seasonEls.length && !dateEls.length) return;
+    if (typeof Intl === 'undefined' || !Intl.DateTimeFormat) return;
+
+    var parts;
+    try {
+      var formatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday: 'short'
+      });
+      parts = formatter.formatToParts(new Date());
+    } catch (err) {
+      return;
+    }
+
+    var map = {};
+    parts.forEach(function (part) { map[part.type] = part.value; });
+    var year = map.year;
+    var month = parseInt(map.month, 10);
+    var weekdayKo = {
+      Sun: '일요일', Mon: '월요일', Tue: '화요일', Wed: '수요일',
+      Thu: '목요일', Fri: '금요일', Sat: '토요일'
+    }[map.weekday] || '';
+    if (!year || !month || !map.day) return;
+
+    var season;
+    if (month >= 3 && month <= 5) season = 'Spring';
+    else if (month >= 6 && month <= 8) season = 'Summer';
+    else if (month >= 9 && month <= 11) season = 'Autumn';
+    else season = 'Winter';
+
+    var seasonText = season + ' ' + year;
+    var dateText = year + '. ' + map.month + '. ' + map.day + '. ' + weekdayKo;
+
+    seasonEls.forEach(function (el) { el.textContent = seasonText; });
+    dateEls.forEach(function (el) { el.textContent = dateText; });
+  }
 
   /* ---------- 5. 접수 완료 안내 배너 (?submitted=1) ---------- */
   function initSubmitNotice() {
