@@ -3017,3 +3017,43 @@ summary:focus-visible {
   .stat-row--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .mast-issue .issue-dot--date { display: none; }
 }
+
+/* =========================================================
+   유료 홍보 확정안 (2027-01-01): 주력 카드 · 2단 가격 · 범위 안내
+   ========================================================= */
+.product-card--featured {
+  border-color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.product-flag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.6;
+}
+.product-note {
+  padding: 8px 10px;
+  border-left: 2px solid var(--accent-line);
+  background: var(--accent-soft);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #7d4c3f;
+}
+.product-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.product-prices .product-price {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.product-prices .product-price span { font-size: 11.5px; }
