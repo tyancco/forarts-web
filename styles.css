@@ -1384,7 +1384,7 @@ summary:focus-visible {
 /* =========================================================
    CTA band + newsletter + footer
    ========================================================= */
-.cta-band { padding: 66px 0 0; }
+.cta-band { padding: 66px 0 32px; }
 .cta-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
