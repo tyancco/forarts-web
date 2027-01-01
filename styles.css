@@ -3057,3 +3057,205 @@ summary:focus-visible {
   border-top: 0;
 }
 .product-prices .product-price span { font-size: 11.5px; }
+
+/* =========================================================
+   [로컬 시안 2027-01-01] forarts.kr 띠배너 · 접수 완료 유료 전환 박스 · 결제 시점 선택
+   대표 확인용 로컬 미리보기 전용. 라이브 forarts.kr에는 반영하지 않았습니다.
+   ========================================================= */
+
+/* 1) 상단 띠배너 */
+.grantbar {
+  display: block;
+  background: var(--ink);
+  color: #f3eee2;
+  border-bottom: 2px solid var(--accent);
+  transition: background .15s;
+}
+.grantbar:hover { background: #211f1b; }
+.grantbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  max-width: var(--w);
+  margin: 0 auto;
+  padding: 8px var(--pad) 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+.grantbar-tag {
+  flex: none;
+  padding: 1px 6px 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1.5;
+}
+.grantbar-text { min-width: 0; }
+.grantbar-text b { font-weight: 700; color: #fff; white-space: nowrap; }
+.grantbar-limit { color: #cfc8b8; }
+.grantbar-arrow {
+  display: inline-block;
+  margin-left: 2px;
+  color: #fff;
+  transition: transform .15s;
+}
+.grantbar:hover .grantbar-arrow { transform: translateX(3px); }
+
+/* 2) 접수 완료 뒤 유료 전환 박스 */
+.paid-upsell {
+  margin: 0 0 24px;
+  padding: 22px 26px 20px;
+  border: 1px solid var(--line-2);
+  border-top: 3px solid var(--ink);
+  background: var(--white);
+}
+.upsell-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.upsell-kicker span { margin: 0 2px; color: var(--line-2); }
+.upsell-title {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.upsell-desc {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.upsell-plans {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  margin-top: 16px;
+  border: 1px solid var(--line-2);
+}
+.upsell-plan { padding: 12px 16px 14px; }
+.upsell-plan--free { border-right: 1px solid var(--line-2); background: var(--paper-2); }
+.upsell-plan--paid { background: var(--white); }
+.upsell-plan-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.upsell-plan-name span {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.upsell-plan--paid .upsell-plan-name { color: var(--accent-deep); }
+.upsell-plan ul { display: flex; flex-direction: column; gap: 4px; }
+.upsell-plan li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--body);
+}
+.upsell-plan li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .64em;
+  width: 4px; height: 4px;
+  background: var(--muted-2);
+}
+.upsell-plan--paid li::before { background: var(--accent); }
+.upsell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.upsell-actions .btn { padding: 11px 16px; font-size: 13.5px; }
+.upsell-rule {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--accent-deep);
+}
+
+/* 3) 결제 시점 선택 라디오 */
+.pay-timing {
+  margin: 0;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  min-width: 0;
+}
+.pay-timing legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pay-timing legend span { margin-left: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.pt-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.pt-options { display: flex; flex-direction: column; gap: 6px; flex: 1 1 320px; min-width: 0; }
+.pt-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--body);
+  cursor: pointer;
+}
+.pt-option input {
+  flex: none;
+  width: 17px; height: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+.pt-text { min-width: 0; }
+.pt-text strong { font-weight: 700; color: var(--ink); }
+.pt-option:has(input:checked) { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+.pt-note {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #4a2a20;
+}
+
+@media (max-width: 680px) {
+  .grantbar-inner { gap: 7px; padding: 7px 16px 8px; font-size: 12.5px; }
+  .paid-upsell { padding: 18px 16px 16px; }
+  .upsell-title { font-size: 19.5px; }
+  .upsell-plans { grid-template-columns: 1fr; }
+  .upsell-plan--free { border-right: 0; border-bottom: 1px solid var(--line-2); }
+  .upsell-actions { flex-direction: column; }
+  .upsell-actions .btn { width: 100%; white-space: normal; }
+  .pay-timing { padding: 10px 12px 12px; }
+  .pt-options { flex-basis: 100%; }
+  .pt-option { padding: 9px 10px; font-size: 13.5px; }
+  .pt-note { flex-basis: 100%; }
+}

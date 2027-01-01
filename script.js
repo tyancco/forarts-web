@@ -290,6 +290,9 @@
     var params = new URLSearchParams(window.location.search);
     if (params.get('submitted') !== '1') return;
     notice.hidden = false;
+    // [로컬 시안 2027-01-01] 접수 완료 뒤 유료 전환 박스도 함께 표시
+    var upsell = document.getElementById('paid-upsell');
+    if (upsell) upsell.hidden = false;
     var formSection = document.getElementById('form');
     if (formSection) {
       var align = function () { formSection.scrollIntoView({ block: 'start' }); };
