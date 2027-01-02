@@ -42,7 +42,7 @@
     setOpen(false);
   }
 
-  /* ---------- 2. 아카이브 필터 ---------- */
+  /* ---------- 2. 아카이브 필터 (유형 × 권역 × 시·군 × 상태) ---------- */
   function initArchiveFilter() {
     var wrap = $('[data-archive]');
     if (!wrap) return;
@@ -50,33 +50,270 @@
     var items = $$('.acard', wrap);
     var typeBtns = $$('[data-filter-type]', wrap);
     var regionBtns = $$('[data-filter-region]', wrap);
+    var stateBtns = $$('[data-filter-state]', wrap);
+    var cityRow = $('[data-filter-city-row]', wrap);
+    var cityChips = cityRow ? $('.filter-chips', cityRow) : null;
+    var cityBtns = cityRow ? $$('[data-filter-city]', cityRow) : [];
     var statusEl = $('[data-filter-status]', wrap);
     var emptyEl = $('[data-filter-empty]', wrap);
-    var state = { type: 'all', region: 'all' };
+    var emptyText = $('[data-empty-text]', wrap);
+    var state = { type: 'all', region: 'all', city: 'all', status: 'all' };
+
+    var CITY_LABELS = {
+      changwon: ['창원', 'Changwon'], jinju: ['진주', 'Jinju'], tongyeong: ['통영', 'Tongyeong'], geoje: ['거제', 'Geoje'],
+      gimhae: ['김해', 'Gimhae'], yangsan: ['양산', 'Yangsan'], sancheong: ['산청', 'Sancheong'], miryang: ['밀양', 'Miryang'],
+      sacheon: ['사천', 'Sacheon'], namhae: ['남해', 'Namhae'], hadong: ['하동', 'Hadong'], hamyang: ['함양', 'Hamyang'],
+      geochang: ['거창', 'Geochang'], hapcheon: ['합천', 'Hapcheon'], uiryeong: ['의령', 'Uiryeong'], haman: ['함안', 'Haman'],
+      changnyeong: ['창녕', 'Changnyeong'], goseong: ['고성', 'Goseong']
+    };
+
+    function labelOf(btn) {
+      if (!btn) return '';
+      var node = btn.firstChild;
+      while (node && node.nodeType !== 3) node = node.nextSibling;
+      var text = node ? node.textContent : btn.textContent;
+      return text.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    }
+
+    function findBtn(btns, attr, val) {
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute(attr) === val) return btns[i];
+      }
+      return null;
+    }
+
+    var defaultStatus = 'all';
+    var activeIncludes = ['current', 'upcoming'];
+    if (stateBtns.length) {
+      var pressedBtn = null;
+      stateBtns.forEach(function (b) {
+        if (b.getAttribute('aria-pressed') === 'true') pressedBtn = b;
+      });
+      defaultStatus = (pressedBtn || stateBtns[0]).getAttribute('data-filter-state');
+      var activeBtn = findBtn(stateBtns, 'data-filter-state', 'active');
+      if (activeBtn && activeBtn.getAttribute('data-state-includes')) {
+        activeIncludes = activeBtn.getAttribute('data-state-includes').split(',').map(function (s) {
+          return s.replace(/^\s+|\s+$/g, '');
+        });
+      }
+    }
+    state.status = defaultStatus;
+
+    function itemStatus(item) {
+      var s = item.getAttribute('data-status');
+      if (s) return s;
+      return item.classList && item.classList.contains('is-ended') ? 'ended' : 'current';
+    }
+
+    function matchesStatus(item, key) {
+      if (key === 'all') return true;
+      var s = itemStatus(item);
+      if (key === 'active') return activeIncludes.indexOf(s) !== -1;
+      return s === key;
+    }
+
+    function matchesType(item) {
+      return state.type === 'all' || item.getAttribute('data-type') === state.type;
+    }
+
+    function matchesRegion(item) {
+      return state.region === 'all' || item.getAttribute('data-region') === state.region;
+    }
+
+    function matchesCity(item) {
+      return !cityBtns.length || state.city === 'all' || item.getAttribute('data-city') === state.city;
+    }
+
+    // data-city에 새 시·군 값이 들어오면 칩을 자동으로 만들어 준다.
+    if (cityChips) {
+      var knownCities = {};
+      cityBtns.forEach(function (b) { knownCities[b.getAttribute('data-filter-city')] = true; });
+      var extraCities = [];
+      items.forEach(function (item) {
+        var c = item.getAttribute('data-city');
+        if (c && c !== 'gyeongnam' && !knownCities[c]) {
+          knownCities[c] = true;
+          extraCities.push(c);
+        }
+      });
+      extraCities.forEach(function (code) {
+        var labels = CITY_LABELS[code] || [code, ''];
+        var btn = document.createElement('button');
+        btn.className = 'chip is-zero';
+        btn.type = 'button';
+        btn.setAttribute('data-filter-city', code);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.appendChild(document.createTextNode(labels[0] + ' '));
+        if (labels[1]) {
+          var en = document.createElement('span');
+          en.textContent = labels[1];
+          btn.appendChild(en);
+          btn.appendChild(document.createTextNode(' '));
+        }
+        var n = document.createElement('b');
+        n.className = 'chip-n';
+        n.textContent = '0';
+        btn.appendChild(n);
+        cityChips.appendChild(btn);
+        cityBtns.push(btn);
+      });
+    }
+
+    function setCount(btn, n) {
+      var c = $('.chip-n', btn);
+      if (c) c.textContent = String(n);
+      if (btn.classList) btn.classList.toggle('is-zero', n === 0);
+    }
+
+    function syncUrl() {
+      if (!stateBtns.length && !cityBtns.length) return;
+      if (!window.history || !window.history.replaceState || typeof URLSearchParams === 'undefined') return;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        params['delete']('region');
+        params['delete']('city');
+        params['delete']('status');
+        if (state.region !== 'all') params.set('region', state.region);
+        if (state.city !== 'all') params.set('city', state.city);
+        if (stateBtns.length && state.status !== 'all' && state.status !== defaultStatus) params.set('status', state.status);
+        var qs = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      } catch (err) { /* URL 갱신 실패는 무시 */ }
+    }
+
+    function readUrl() {
+      if (!stateBtns.length && !cityBtns.length) return;
+      if (typeof URLSearchParams === 'undefined') return;
+      var params;
+      try { params = new URLSearchParams(window.location.search); } catch (err) { return; }
+      var r = params.get('region');
+      state.region = r && findBtn(regionBtns, 'data-filter-region', r) ? r : 'all';
+      var c = params.get('city');
+      if (c && cityBtns.length && findBtn(cityBtns, 'data-filter-city', c)) {
+        if (state.region === 'all' || state.region === 'gyeongnam') {
+          state.city = c;
+          if (c !== 'all' && state.region === 'all') state.region = 'gyeongnam';
+        }
+      }
+      var st = params.get('status');
+      if (st && stateBtns.length && findBtn(stateBtns, 'data-filter-state', st)) state.status = st;
+    }
 
     function apply() {
+      var showCities = cityBtns.length > 0 && (state.region === 'all' || state.region === 'gyeongnam');
+      if (!showCities) state.city = 'all';
+      if (cityRow) cityRow.hidden = !showCities;
+
       var shown = 0;
       items.forEach(function (item) {
-        var okType = state.type === 'all' || item.getAttribute('data-type') === state.type;
-        var okRegion = state.region === 'all' || item.getAttribute('data-region') === state.region;
-        var match = okType && okRegion;
+        var match = matchesType(item) && matchesRegion(item) && matchesCity(item) && matchesStatus(item, state.status);
         item.hidden = !match;
         if (match) shown += 1;
       });
+
       typeBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-filter-type') === state.type ? 'true' : 'false');
       });
       regionBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', b.getAttribute('data-filter-region') === state.region ? 'true' : 'false');
       });
+      cityBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter-city') === state.city ? 'true' : 'false');
+      });
+      stateBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter-state') === state.status ? 'true' : 'false');
+      });
+
+      // 상태 칩 건수: 현재 지역·시·군까지 반영해 그 상태로 바꾸면 보일 건수
+      stateBtns.forEach(function (b) {
+        var key = b.getAttribute('data-filter-state');
+        var n = 0;
+        items.forEach(function (item) {
+          if (matchesType(item) && matchesRegion(item) && matchesCity(item) && matchesStatus(item, key)) n += 1;
+        });
+        setCount(b, n);
+      });
+
+      // 시·군 칩 건수: 경남 카드만 대상으로 현재 상태 탭 기준(지역·시·군 선택은 제외)
+      cityBtns.forEach(function (b) {
+        var key = b.getAttribute('data-filter-city');
+        var n = 0;
+        items.forEach(function (item) {
+          if (!matchesType(item)) return;
+          if (item.getAttribute('data-region') !== 'gyeongnam') return;
+          if (state.status !== 'all' && !matchesStatus(item, state.status)) return;
+          if (key === 'all' || item.getAttribute('data-city') === key) n += 1;
+        });
+        setCount(b, n);
+      });
+
       if (statusEl) {
-        var isAll = state.type === 'all' && state.region === 'all';
-        statusEl.innerHTML = isAll
-          ? '<strong>전체 ' + items.length + '건</strong>'
-          : '<strong>조건에 맞는 기록 ' + shown + '건</strong> · 전체 ' + items.length + '건';
+        var advanced = stateBtns.length > 0 || cityBtns.length > 0;
+        if (!advanced) {
+          var isAll = state.type === 'all' && state.region === 'all';
+          statusEl.innerHTML = isAll
+            ? '<strong>전체 ' + items.length + '건</strong>'
+            : '<strong>조건에 맞는 기록 ' + shown + '건</strong> · 전체 ' + items.length + '건';
+        } else {
+          var scope = '';
+          if (cityBtns.length && state.city !== 'all') {
+            scope = labelOf(findBtn(cityBtns, 'data-filter-city', state.city));
+          } else if (state.region !== 'all') {
+            scope = labelOf(findBtn(regionBtns, 'data-filter-region', state.region));
+          }
+          var stBtn = stateBtns.length ? findBtn(stateBtns, 'data-filter-state', state.status) : null;
+          var stLabel = stBtn ? labelOf(stBtn) : '';
+          var head = (scope ? scope + ' · ' : '') + (stLabel ? stLabel + ' ' : '') + shown + '건';
+          statusEl.innerHTML = '<strong>' + head + '</strong>' + (shown !== items.length ? ' · 전체 ' + items.length + '건' : '');
+        }
       }
-      if (emptyEl) emptyEl.hidden = shown !== 0;
+
+      if (emptyEl) {
+        var isEmpty = shown === 0;
+        emptyEl.hidden = !isEmpty;
+        if (isEmpty && emptyText) {
+          var label = '';
+          if (cityBtns.length && state.city !== 'all') {
+            label = labelOf(findBtn(cityBtns, 'data-filter-city', state.city));
+          } else if (state.region !== 'all') {
+            label = labelOf(findBtn(regionBtns, 'data-filter-region', state.region));
+          }
+          var anyInScope = false;
+          items.forEach(function (item) {
+            if (!matchesType(item) || !matchesRegion(item)) return;
+            if (cityBtns.length && state.city !== 'all' && item.getAttribute('data-city') !== state.city) return;
+            anyInScope = true;
+          });
+          var noun = emptyEl.getAttribute('data-empty-noun') || '전시가';
+          var stateBtn = stateBtns.length && state.status !== 'all' ? findBtn(stateBtns, 'data-filter-state', state.status) : null;
+          var stateWord = stateBtn ? (stateBtn.getAttribute('data-empty-label') || labelOf(stateBtn)) : '';
+          if (!label) {
+            emptyText.textContent = stateWord ? stateWord + ' ' + noun + ' 아직 없습니다.' : '아직 등록된 ' + noun + ' 없습니다.';
+          } else if (anyInScope && stateWord) {
+            emptyText.textContent = label + '에는 아직 ' + stateWord + ' ' + noun + ' 없습니다.';
+          } else {
+            emptyText.textContent = '아직 등록된 ' + label + ' ' + noun + ' 없습니다.';
+          }
+        }
+      }
+
+      syncUrl();
     }
+
+    function setupScroller(el) {
+      var chips = $('.filter-chips', el);
+      if (!chips) return;
+      function update() {
+        var overflow = chips.scrollWidth - chips.clientWidth > 2;
+        el.classList.toggle('is-overflow', overflow);
+        el.classList.toggle('is-end', overflow && chips.scrollLeft + chips.clientWidth >= chips.scrollWidth - 2);
+      }
+      chips.addEventListener('scroll', update);
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    readUrl();
 
     typeBtns.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -87,11 +324,27 @@
     regionBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         state.region = b.getAttribute('data-filter-region');
+        state.city = 'all';
+        apply();
+      });
+    });
+    cityBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = b.getAttribute('data-filter-city');
+        state.city = c;
+        if (state.region === 'all') state.region = 'gyeongnam';
+        apply();
+      });
+    });
+    stateBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.status = b.getAttribute('data-filter-state');
         apply();
       });
     });
 
     apply();
+    $$('.filter-scroll', wrap).forEach(setupScroller);
   }
 
   /* ---------- 3. 기사 이미지 뷰어 ---------- */

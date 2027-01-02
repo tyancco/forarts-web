@@ -3355,3 +3355,53 @@ summary:focus-visible {
   .news-more-grid .news-brief { grid-template-columns: 104px minmax(0, 1fr); column-gap: 12px; }
   .news-more-grid .nb-thumb { width: 104px; }
 }
+
+/* ---------- 2단 지역·상태 필터 (2027-01-02) ---------- */
+.chip .chip-n {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.chip[aria-pressed="true"] .chip-n { color: #cfcabf; }
+.chip.is-zero { opacity: .48; }
+.chip.is-zero[aria-pressed="true"] { opacity: 1; }
+
+.filter-wrap .filter-group { gap: 6px 12px; }
+.filter-wrap .filter-label { width: 100%; }
+.filter-wrap .filter-chips { gap: 6px; }
+.filter-wrap .chip { padding: 8px 11px; gap: 5px; }
+.filter-scroll { position: relative; flex: 1 1 0%; min-width: 0; }
+.filter-scroll .filter-chips { width: 100%; }
+.archive-empty .archive-empty-msg { margin: 0 0 10px; }
+.archive-empty .text-link { font-size: 13px; }
+
+@media (max-width: 760px) {
+  .filter-scroll .filter-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 3px 0 5px;
+    margin: -3px 0 -5px;
+  }
+  .filter-scroll .filter-chips::-webkit-scrollbar { display: none; }
+  .filter-scroll .filter-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+  .filter-scroll::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 2px;
+    width: 30px;
+    background: linear-gradient(90deg, rgba(245, 242, 234, 0), var(--paper-2) 86%);
+    pointer-events: none;
+  }
+  .filter-scroll:not(.is-overflow)::after,
+  .filter-scroll.is-end::after { display: none; }
+}
