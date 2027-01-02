@@ -120,8 +120,15 @@
       return state.region === 'all' || item.getAttribute('data-region') === state.region;
     }
 
+    function isGyeongnamCity(code) {
+      return !!(code && code !== 'gyeongnam' && CITY_LABELS[code]);
+    }
+
     function matchesCity(item) {
-      return !cityBtns.length || state.city === 'all' || item.getAttribute('data-city') === state.city;
+      if (!cityBtns.length || state.city === 'all') return true;
+      var c = item.getAttribute('data-city');
+      if (state.city === 'gyeongnam') return isGyeongnamCity(c);
+      return c === state.city;
     }
 
     // data-city에 새 시·군 값이 들어오면 칩을 자동으로 만들어 준다.
@@ -234,15 +241,16 @@
         setCount(b, n);
       });
 
-      // 시·군 칩 건수: 경상 권역 카드만 대상으로 현재 상태 탭 기준(지역·시·군 선택은 제외)
+      // 시·군 칩 건수: 경남 18개 시·군 카드만 대상으로 현재 상태 탭 기준(지역·시·군 선택은 제외)
       cityBtns.forEach(function (b) {
         var key = b.getAttribute('data-filter-city');
         var n = 0;
         items.forEach(function (item) {
           if (!matchesType(item)) return;
           if (item.getAttribute('data-region') !== 'gyeongsang') return;
+          if (!isGyeongnamCity(item.getAttribute('data-city'))) return;
           if (state.status !== 'all' && !matchesStatus(item, state.status)) return;
-          if (key === 'all' || item.getAttribute('data-city') === key) n += 1;
+          if (key === 'all' || key === 'gyeongnam' || item.getAttribute('data-city') === key) n += 1;
         });
         setCount(b, n);
       });
@@ -280,8 +288,7 @@
           }
           var anyInScope = false;
           items.forEach(function (item) {
-            if (!matchesType(item) || !matchesRegion(item)) return;
-            if (cityBtns.length && state.city !== 'all' && item.getAttribute('data-city') !== state.city) return;
+            if (!matchesType(item) || !matchesRegion(item) || !matchesCity(item)) return;
             anyInScope = true;
           });
           var noun = emptyEl.getAttribute('data-empty-noun') || '전시가';
