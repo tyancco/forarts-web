@@ -3309,3 +3309,49 @@ summary:focus-visible {
   .news-brief { grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; }
   .news-brief .nb-thumb { width: 96px; }
 }
+
+/* =========================================================
+   뉴스 목록 2단 구성 (2027-01-02): 상단 리드 1 + 브리프 3 · 하단 More Stories 2열
+   ========================================================= */
+.news-more {
+  margin-top: clamp(46px, 5.5vw, 74px);
+  border-top: 2px solid var(--ink);
+  padding-top: 15px;
+}
+.news-more-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+}
+.news-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+}
+.news-more-grid .news-brief {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  grid-template-columns: 208px minmax(0, 1fr);
+  column-gap: 20px;
+}
+.news-more-grid .news-brief:first-of-type { border-top: 0; margin-top: 0; }
+.news-more-grid .nb-thumb { width: 208px; }
+.news-more-grid .news-brief h4 { font-size: 17px; }
+@media (max-width: 960px) {
+  .news-more-grid { grid-template-columns: 1fr; gap: 26px; }
+  .news-more-grid .news-brief { grid-template-columns: 184px minmax(0, 1fr); }
+  .news-more-grid .nb-thumb { width: 184px; }
+}
+@media (max-width: 760px) {
+  .news-more-grid .news-brief { grid-template-columns: 132px minmax(0, 1fr); column-gap: 14px; }
+  .news-more-grid .nb-thumb { width: 132px; }
+}
+@media (max-width: 480px) {
+  .news-more-grid .news-brief { grid-template-columns: 104px minmax(0, 1fr); column-gap: 12px; }
+  .news-more-grid .nb-thumb { width: 104px; }
+}
