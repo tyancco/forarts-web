@@ -3280,3 +3280,32 @@ summary:focus-visible {
   .news-insight { padding: 16px 18px 17px; }
   .article-body .news-insight p { font-size: 16.5px; }
 }
+
+/* =========================================================
+   뉴스 기사 이미지 (2027-01-02): 목록 썸네일
+   ========================================================= */
+.news-brief {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+}
+.news-brief .nb-thumb {
+  display: block;
+  width: 152px;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line-2);
+  background: #f3efe7;
+  overflow: hidden;
+}
+.news-brief .nb-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.news-brief .nb-body { min-width: 0; }
+@media (max-width: 620px) {
+  .news-brief { grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; }
+  .news-brief .nb-thumb { width: 96px; }
+}
