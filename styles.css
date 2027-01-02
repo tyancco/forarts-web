@@ -3405,3 +3405,241 @@ summary:focus-visible {
   .filter-scroll:not(.is-overflow)::after,
   .filter-scroll.is-end::after { display: none; }
 }
+
+/* =========================================================
+   NEWSLETTER ARCHIVE (archive.html, 2027-01-02)
+   ========================================================= */
+.nl-archive { padding-top: 6px; }
+.nl-issue {
+  border-top: 2px solid var(--ink);
+  padding-top: 26px;
+  margin-top: 8px;
+}
+.nl-issue-head {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 10px 30px;
+  align-items: start;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line-2);
+}
+.nl-issue-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.nl-issue-mark span {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1;
+}
+.nl-issue-mark b {
+  font-family: var(--display);
+  font-size: 72px;
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.nl-issue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.nl-issue-meta strong { color: var(--ink); font-weight: 700; }
+.nl-issue-meta .dot { color: var(--line-2); }
+.nl-issue-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -.026em;
+  margin-bottom: 10px;
+}
+.nl-issue-deck {
+  max-width: 54em;
+  font-size: 16px;
+  line-height: 1.78;
+  color: var(--body);
+}
+.nl-dept {
+  padding: 28px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+.nl-dept:last-of-type { border-bottom: 0; }
+.nl-dept-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+.nl-dept-no {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.nl-dept-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.nl-dept-ko {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+.nl-dept-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.nl-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 28px;
+}
+.nl-pick {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.nl-pick-cat {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.nl-pick-title {
+  font-family: var(--serif);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -.015em;
+  margin: 0 0 7px;
+}
+.nl-pick-deck {
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+.nl-pick-src {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+.nl-pick-src span { letter-spacing: .06em; }
+.nl-pick-src a { color: var(--muted); border-bottom: 1px solid var(--line-2); }
+.nl-pick-src a:hover { color: var(--accent); border-color: var(--accent); }
+.nl-subhead {
+  margin: 26px 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.nl-more { border-top: 1px solid var(--line-2); }
+.nl-more li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 18px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.nl-more-title { font-size: 14px; font-weight: 600; line-height: 1.56; color: var(--ink-2); }
+.nl-more-src { font-size: 11.5px; color: var(--muted-2); white-space: nowrap; }
+.nl-more-src a { color: var(--muted); border-bottom: 1px solid var(--line-2); }
+.nl-more-src a + a { margin-left: 10px; }
+.nl-more-src a:hover { color: var(--accent); border-color: var(--accent); }
+
+/* web picks (전시) */
+.nl-web-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 28px;
+}
+.nl-web { border-top: 1px solid var(--line-2); padding-top: 11px; }
+.nl-web-cat { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--accent-deep); margin-bottom: 4px; }
+.nl-web-title { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.42; letter-spacing: -.012em; margin: 0 0 5px; }
+.nl-web-title a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.nl-web-meta { font-size: 12.5px; color: var(--muted); line-height: 1.58; }
+.nl-web-meta strong { color: var(--ink-2); font-weight: 700; }
+
+/* web picks (공모) */
+.nl-calls { border-top: 1px solid var(--line-2); }
+.nl-calls li { border-bottom: 1px solid var(--line); }
+.nl-calls a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  align-items: center;
+  padding: 12px 0;
+}
+.nl-calls a:hover .nl-call-title { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.nl-call-title { display: block; font-family: var(--serif); font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: -.012em; }
+.nl-call-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.nl-call-due { font-size: 12px; color: var(--body); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nl-call-due b { display: block; font-family: var(--display); font-size: 19px; font-weight: 700; color: var(--accent-deep); line-height: 1.1; }
+
+.nl-issue-note {
+  padding: 18px 0 4px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.nl-issue-note strong { color: var(--ink-2); }
+.nl-issue-note a { color: var(--muted); border-bottom: 1px solid var(--line-2); }
+.nl-issue-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+
+@media (max-width: 960px) {
+  .nl-picks { grid-template-columns: 1fr; gap: 22px; }
+  .nl-web-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nl-issue-head { grid-template-columns: 96px minmax(0, 1fr); gap: 8px 20px; }
+  .nl-issue-mark b { font-size: 56px; }
+}
+@media (max-width: 680px) {
+  .nl-issue-head { grid-template-columns: 1fr; gap: 12px; }
+  .nl-issue-mark { flex-direction: row; align-items: baseline; gap: 8px; }
+  .nl-issue-mark b { font-size: 44px; }
+  .nl-web-grid { grid-template-columns: 1fr; gap: 18px; }
+  .nl-more li { grid-template-columns: 1fr; }
+  .nl-more-src { white-space: normal; }
+  .nl-calls a { grid-template-columns: 1fr; }
+  .nl-call-due { text-align: left; }
+  .nl-call-due b { display: inline; font-size: 15px; margin-right: 4px; }
+  .nl-dept-note { margin-left: 0; width: 100%; }
+}

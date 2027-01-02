@@ -18,7 +18,7 @@
 | `calendar.html` | 문화예술 달력 (8건) |
 | `posts/{slug}.html` | 전시·공모·뉴스 개별 상세 페이지 33건 (아트허브식 고유 URL · 개요 표 · 공식 출처 · 링크 복사 · 이전/다음 글 · 뉴스레터 폼) |
 | `article.html` | `posts/moonshin-life.html`로 이동하는 리다이렉트 (구주소 보존) |
-| `archive.html` | 전시·공모 아카이브 |
+| `archive.html` | 뉴스레터 지난호 아카이브 (구 전시·공모 아카이브 URL 유지) |
 | `submit.html` | 전시 등록·보도자료 접수 및 유료 홍보 안내 |
 | `assets/posters/`, `assets/brand/` | 전시 포스터·공모 타이포그래피 썸네일·브랜드 이미지 |
 | `script.js` | 공통 스크립트 (모바일 메뉴, 아카이브 필터, 이미지 뷰어, 헤더·푸터 날짜·계절 자동 표시: 접속 시점 Asia/Seoul 기준) |

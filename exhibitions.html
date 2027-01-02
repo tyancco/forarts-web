@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;800;900&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20270102c">
+<link rel="stylesheet" href="styles.css?v=20270102d">
 </head>
 <body data-page="exhibitions">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -65,7 +65,7 @@
       <li><a href="news.html">뉴스 <span class="en">News</span></a></li>
       <li><a href="calls.html">공모·지원 <span class="en">Open Calls</span></a></li>
       <li><a href="calendar.html">달력 <span class="en">Calendar</span></a></li>
-      <li><a href="archive.html">아카이브 <span class="en">Archive</span></a></li>
+      <li><a href="archive.html">뉴스레터 <span class="en">Newsletter</span></a></li>
       <li><a href="submit.html">등록·제보 <span class="en">Submit</span></a></li>
     </ul>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
@@ -79,7 +79,7 @@
       <li><a href="news.html"><span>뉴스</span><span class="en">News</span></a></li>
       <li><a href="calls.html"><span>공모·지원</span><span class="en">Open Calls</span></a></li>
       <li><a href="calendar.html"><span>달력</span><span class="en">Calendar</span></a></li>
-      <li><a href="archive.html"><span>아카이브</span><span class="en">Archive</span></a></li>
+      <li><a href="archive.html"><span>뉴스레터</span><span class="en">Newsletter</span></a></li>
       <li><a href="submit.html"><span>등록·제보</span><span class="en">Submit &amp; Advertise</span></a></li>
     </ul>
     <div class="mm-cta">
@@ -95,10 +95,10 @@
       <h1 class="page-title">지금 열리는 전시, 곧 문을 여는 전시</h1>
       <p class="page-deck">경남 지역 미술관·갤러리의 진행 중·개막 예정·종료 전시를 모두 모았습니다. 공식 자료와 기관·작가 제공 자료로 확인한 내용이며, 휴관일과 관람시간은 방문 전 공식 페이지에서 다시 확인해 주세요.</p>
       <div class="stat-row">
-        <div class="stat"><b>18</b><span>전시 기록</span></div>
-        <div class="stat stat--live"><b>7</b><span>진행 중</span></div>
+        <div class="stat"><b>24</b><span>전시 기록</span></div>
+        <div class="stat stat--live"><b>12</b><span>진행 중</span></div>
         <div class="stat"><b>2</b><span>개막 예정</span></div>
-        <div class="stat"><b>9</b><span>종료된 전시</span></div>
+        <div class="stat"><b>10</b><span>종료된 전시</span></div>
       </div>
       <div class="page-meta">
         <span>2027. 1. 2. 토요일 기준</span>
@@ -115,10 +115,10 @@
           <span class="filter-label">상태</span>
           <div class="filter-scroll">
             <div class="filter-chips" role="group" aria-label="전시 상태 필터">
-              <button class="chip" type="button" data-filter-state="active" data-state-includes="current,upcoming" aria-pressed="true">진행·예정 <span>On View</span> <b class="chip-n">9</b></button>
-              <button class="chip" type="button" data-filter-state="current" aria-pressed="false">진행 중 <span>Now</span> <b class="chip-n">7</b></button>
+              <button class="chip" type="button" data-filter-state="active" data-state-includes="current,upcoming" aria-pressed="true">진행·예정 <span>On View</span> <b class="chip-n">14</b></button>
+              <button class="chip" type="button" data-filter-state="current" aria-pressed="false">진행 중 <span>Now</span> <b class="chip-n">12</b></button>
               <button class="chip" type="button" data-filter-state="upcoming" aria-pressed="false">개막 예정 <span>Upcoming</span> <b class="chip-n">2</b></button>
-              <button class="chip" type="button" data-filter-state="ended" data-empty-label="종료된" aria-pressed="false">종료 전시 <span>Ended</span> <b class="chip-n">9</b></button>
+              <button class="chip" type="button" data-filter-state="ended" data-empty-label="종료된" aria-pressed="false">종료 전시 <span>Ended</span> <b class="chip-n">10</b></button>
             </div>
           </div>
         </div>
@@ -127,34 +127,46 @@
           <div class="filter-scroll">
             <div class="filter-chips" role="group" aria-label="지역 필터">
               <button class="chip" type="button" data-filter-region="all" aria-pressed="true">전체 <span>All</span></button>
-              <button class="chip" type="button" data-filter-region="gyeongnam" aria-pressed="false">경남 <span>Gyeongnam</span></button>
               <button class="chip" type="button" data-filter-region="seoul" aria-pressed="false">서울 <span>Seoul</span></button>
               <button class="chip" type="button" data-filter-region="incheon" aria-pressed="false">인천 <span>Incheon</span></button>
               <button class="chip" type="button" data-filter-region="busan" aria-pressed="false">부산 <span>Busan</span></button>
               <button class="chip" type="button" data-filter-region="ulsan" aria-pressed="false">울산 <span>Ulsan</span></button>
+              <button class="chip" type="button" data-filter-region="gyeongsang" aria-pressed="false">경상 <span>Gyeongsang</span></button>
               <button class="chip" type="button" data-filter-region="gyeonggi" aria-pressed="false">경기 <span>Gyeonggi</span></button>
               <button class="chip" type="button" data-filter-region="gangwon" aria-pressed="false">강원 <span>Gangwon</span></button>
               <button class="chip" type="button" data-filter-region="chungcheong" aria-pressed="false">충청 <span>Chungcheong</span></button>
               <button class="chip" type="button" data-filter-region="jeolla" aria-pressed="false">전라 <span>Jeolla</span></button>
+              <button class="chip" type="button" data-filter-region="jeju" aria-pressed="false">제주 <span>Jeju</span></button>
             </div>
           </div>
         </div>
         <div class="filter-group" data-filter-city-row>
-          <span class="filter-label">시·군</span>
+          <span class="filter-label">경남 시·군</span>
           <div class="filter-scroll">
             <div class="filter-chips" role="group" aria-label="경남 시·군 필터">
-              <button class="chip" type="button" data-filter-city="all" aria-pressed="true">경남 전체 <span>Gyeongnam</span> <b class="chip-n">9</b></button>
+              <button class="chip" type="button" data-filter-city="all" aria-pressed="true">경남 전체 <span>Gyeongnam</span> <b class="chip-n">14</b></button>
               <button class="chip" type="button" data-filter-city="changwon" aria-pressed="false">창원 <span>Changwon</span> <b class="chip-n">6</b></button>
-              <button class="chip" type="button" data-filter-city="jinju" aria-pressed="false">진주 <span>Jinju</span> <b class="chip-n">1</b></button>
+              <button class="chip" type="button" data-filter-city="jinju" aria-pressed="false">진주 <span>Jinju</span> <b class="chip-n">2</b></button>
               <button class="chip is-zero" type="button" data-filter-city="tongyeong" aria-pressed="false">통영 <span>Tongyeong</span> <b class="chip-n">0</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="sacheon" aria-pressed="false">사천 <span>Sacheon</span> <b class="chip-n">0</b></button>
+              <button class="chip" type="button" data-filter-city="gimhae" aria-pressed="false">김해 <span>Gimhae</span> <b class="chip-n">4</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="miryang" aria-pressed="false">밀양 <span>Miryang</span> <b class="chip-n">0</b></button>
               <button class="chip is-zero" type="button" data-filter-city="geoje" aria-pressed="false">거제 <span>Geoje</span> <b class="chip-n">0</b></button>
-              <button class="chip" type="button" data-filter-city="gimhae" aria-pressed="false">김해 <span>Gimhae</span> <b class="chip-n">1</b></button>
               <button class="chip" type="button" data-filter-city="yangsan" aria-pressed="false">양산 <span>Yangsan</span> <b class="chip-n">1</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="uiryeong" aria-pressed="false">의령 <span>Uiryeong</span> <b class="chip-n">0</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="haman" aria-pressed="false">함안 <span>Haman</span> <b class="chip-n">0</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="changnyeong" aria-pressed="false">창녕 <span>Changnyeong</span> <b class="chip-n">0</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="goseong" aria-pressed="false">고성 <span>Goseong</span> <b class="chip-n">0</b></button>
+              <button class="chip" type="button" data-filter-city="namhae" aria-pressed="false">남해 <span>Namhae</span> <b class="chip-n">1</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="hadong" aria-pressed="false">하동 <span>Hadong</span> <b class="chip-n">0</b></button>
               <button class="chip is-zero" type="button" data-filter-city="sancheong" aria-pressed="false">산청 <span>Sancheong</span> <b class="chip-n">0</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="hamyang" aria-pressed="false">함양 <span>Hamyang</span> <b class="chip-n">0</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="geochang" aria-pressed="false">거창 <span>Geochang</span> <b class="chip-n">0</b></button>
+              <button class="chip is-zero" type="button" data-filter-city="hapcheon" aria-pressed="false">합천 <span>Hapcheon</span> <b class="chip-n">0</b></button>
             </div>
           </div>
         </div>
-        <p class="filter-status" data-filter-status aria-live="polite"><strong>진행·예정 9건</strong> · 전체 18건</p>
+        <p class="filter-status" data-filter-status aria-live="polite"><strong>진행·예정 14건</strong> · 전체 24건</p>
       </div>
 
       <div class="archive-empty" data-filter-empty data-empty-noun="전시가" hidden>
@@ -163,7 +175,7 @@
       </div>
 
       <div class="archive-grid">
-        <article class="acard" id="ex-moonshin" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="current">
+        <article class="acard" id="ex-moonshin" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="current">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/moonshin-life.html" aria-label="《문신의 생(生) - 연속된 찰나》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 01</span></span>
@@ -189,7 +201,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-machine-ghost" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="current">
+        <article class="acard" id="ex-machine-ghost" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="current">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-machine-ghost.html" aria-label="《기계 인간 유령》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 02</span></span>
@@ -215,7 +227,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-meaning" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="current">
+        <article class="acard" id="ex-meaning" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="current">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-meaning.html" aria-label="《의미는 그렇게 만들어진다》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 03</span></span>
@@ -240,7 +252,7 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-dream-intersection" data-type="exhibition" data-region="gyeongnam" data-city="gimhae" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-dream-intersection" data-type="exhibition" data-region="gyeongsang" data-city="gimhae" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-dream-intersection.html" aria-label="김민트 《꿈의 교집합》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 04</span></span>
@@ -266,7 +278,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-beopgi-ri" data-type="exhibition" data-region="gyeongnam" data-city="yangsan" data-status="current">
+        <article class="acard" id="ex-beopgi-ri" data-type="exhibition" data-region="gyeongsang" data-city="yangsan" data-status="current">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-beopgi-ri.html" aria-label="《2026년 법기리 요지 명품 전시 및 초대작가전》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 05</span></span>
@@ -291,7 +303,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-year-end-gift" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="current">
+        <article class="acard" id="ex-year-end-gift" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="current">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-year-end-gift.html" aria-label="《연말 선물전》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 14</span></span>
@@ -317,7 +329,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-michel-henry" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="upcoming">
+        <article class="acard" id="ex-michel-henry" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="upcoming">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-michel-henry.html" aria-label="꽃을 사랑한 화가, 미셸 앙리 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 06</span></span>
@@ -343,7 +355,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-yeongnam-yullyeo" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="upcoming">
+        <article class="acard" id="ex-yeongnam-yullyeo" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="upcoming">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-yeongnam-yullyeo.html" aria-label="찾아가는 공예명작전 - 영남율려 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 07</span></span>
@@ -368,7 +380,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-turtle-gaze" data-type="exhibition" data-region="gyeongnam" data-city="gimhae" data-status="current">
+        <article class="acard" id="ex-turtle-gaze" data-type="exhibition" data-region="gyeongsang" data-city="gimhae" data-status="current">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-turtle-gaze.html" aria-label="분청, 거북의 시선 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 08</span></span>
@@ -393,7 +405,7 @@
                   </div>
                 </article>
 
-        <article class="acard" id="ex-jinju-chungmugong" data-type="exhibition" data-region="gyeongnam" data-city="jinju" data-status="current">
+        <article class="acard" id="ex-jinju-chungmugong" data-type="exhibition" data-region="gyeongsang" data-city="jinju" data-status="current">
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-jinju-chungmugong.html" aria-label="《두 충무공 이야기: 한산의 바다, 진주의 성벽》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 15</span></span>
@@ -419,7 +431,135 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-collection-2026" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="ended" hidden>
+        <article class="acard" id="ex-welcome-residency" data-type="exhibition" data-region="gyeongsang" data-city="gimhae" data-status="current">
+                  <figure class="plate plate--4x3 plate--sm plate--bare">
+                    <a class="plate-link" href="posts/ex-welcome-residency.html" aria-label="웰컴레지던시 기획전시 [작은 사물들의 체류: 횡단하는 매체] 상세 페이지"><div class="plate__canvas">
+                      <span class="plate__meta plate__meta--top"><span class="plate__no">Exhibition</span></span>
+                      <div class="plate__mat">
+                        <div class="plate__ph">
+                          <span class="plate__mark" aria-hidden="true"></span>
+                          <p class="plate__title">전시 이미지</p>
+                        </div>
+                      </div>
+                    </div>
+                  </a></figure>
+                  <div class="acard-top">
+                    <span class="status status--live">진행 중</span>
+                    <span class="src src--official">공식 자료</span>
+                  </div>
+                  <p class="kicker"><span class="k-cat">Exhibition</span><span class="k-sep">/</span><span>웰컴레지던시 갤러리 무계 · 김해</span></p>
+                  <h3><a href="posts/ex-welcome-residency.html">웰컴레지던시 기획전시 [작은 사물들의 체류: 횡단하는 매체]</a></h3>
+                  <p class="acard-deck">웰컴레지던시 9기 입주작가 6명과 오감예술창작프로그램에 참여한 지역 어린이들의 작품을 함께 선보이는 기획전. 작가의 시선과 아이들의 직관적인 표현이 한 공간에서 만난다.</p>
+                  <p class="ex-meta"><strong>2026. 12. 21 ~ 2027. 1. 10</strong> · 웰컴레지던시 갤러리 무계</p>
+                  <div class="acard-foot">
+                    <span>공식 홈페이지</span>
+                    <span><a class="text-link text-link--quiet" href="posts/ex-welcome-residency.html">상세 보기 →</a> <a class="text-link text-link--quiet" href="https://culture.ghct.or.kr/" target="_blank" rel="noopener">웰컴레지던시 안내 ↗</a></span>
+                  </div>
+                </article>
+
+        <article class="acard" id="ex-museum-namhae" data-type="exhibition" data-region="gyeongsang" data-city="namhae" data-status="current">
+                  <figure class="plate plate--4x3 plate--sm plate--bare">
+                    <a class="plate-link" href="posts/ex-museum-namhae.html" aria-label="뮤지엄남해 재개관 기념 초대전 「남해미술」 상세 페이지"><div class="plate__canvas">
+                      <span class="plate__meta plate__meta--top"><span class="plate__no">Exhibition</span></span>
+                      <div class="plate__mat">
+                        <div class="plate__ph">
+                          <span class="plate__mark" aria-hidden="true"></span>
+                          <p class="plate__title">전시 이미지</p>
+                        </div>
+                      </div>
+                    </div>
+                  </a></figure>
+                  <div class="acard-top">
+                    <span class="status status--live">진행 중</span>
+                    <span class="src src--official">공식 자료</span>
+                  </div>
+                  <p class="kicker"><span class="k-cat">Exhibition</span><span class="k-sep">/</span><span>뮤지엄남해 · 남해</span></p>
+                  <h3><a href="posts/ex-museum-namhae.html">뮤지엄남해 재개관 기념 초대전 「남해미술」</a></h3>
+                  <p class="acard-deck">뮤지엄남해가 재개관을 기념해 남해군미술협회 소속 회화·공예 작가 33인의 작품을 선보이는 초청전. 2021년 옛 동창선초등학교 건물을 고쳐 만든 복합문화공간에서 다시 문을 연다.</p>
+                  <p class="ex-meta"><strong>2026. 12. 18 ~ 2027. 1. 31</strong> · 뮤지엄남해 (남해군 창선면 연곡로 13)</p>
+                  <div class="acard-foot">
+                    <span>공식 안내</span>
+                    <span><a class="text-link text-link--quiet" href="posts/ex-museum-namhae.html">상세 보기 →</a> <a class="text-link text-link--quiet" href="https://www.gyeongnam.go.kr/culture/event/eventView.do?menuCode=001_021001000000&amp;sid=3941" target="_blank" rel="noopener">안내 보기 ↗</a></span>
+                  </div>
+                </article>
+
+        <article class="acard" id="ex-jinju-ilho-station" data-type="exhibition" data-region="gyeongsang" data-city="jinju" data-status="current">
+                  <figure class="plate plate--4x3 plate--sm">
+                    <a class="plate-link" href="posts/ex-jinju-ilho-station.html" aria-label="일호광장 진주역 기획전 [진주, 시간을 걷다] 상세 페이지"><div class="plate__canvas">
+                      <span class="plate__meta plate__meta--top"><span class="plate__no">Exhibition</span></span>
+                      <div class="plate__mat plate__mat--filled">
+                        <img class="plate__img" src="assets/posters/jinju-ilho-station.jpg" alt="《진주, 시간을 걷다》 공식 포스터 ⓒ 진주시 문화시설사업소" width="1600" height="1128" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    </a><figcaption class="plate__caption"><span><b>공식 포스터</b> ⓒ 진주시 문화시설사업소 · 《진주, 시간을 걷다》</span><span class="cap-right"><a href="https://www.jinju.go.kr/00019/00043.web?amode=view&amp;gcode=1004&amp;idx=39624151" target="_blank" rel="noopener">진주시 보도자료 ↗</a></span></figcaption>
+                  </figure>
+                  <div class="acard-top">
+                    <span class="status status--live">진행 중</span>
+                    <span class="src src--official">공식 자료</span>
+                  </div>
+                  <p class="kicker"><span class="k-cat">Exhibition</span><span class="k-sep">/</span><span>일호광장 진주역 기획전시실 · 진주</span></p>
+                  <h3><a href="posts/ex-jinju-ilho-station.html">일호광장 진주역 기획전 [진주, 시간을 걷다]</a></h3>
+                  <p class="acard-deck">진주시 문화시설사업소와 한국사진작가협회 진주지부가 함께 여는 사진전. 회원 75명이 참여해 옛 진주 거리와 오늘의 일상을 네 가지 주제로 보여 준다.</p>
+                  <p class="ex-meta"><strong>2026. 12. 1 ~ 2027. 2. 28</strong> · 일호광장 진주역 기획전시실</p>
+                  <div class="acard-foot">
+                    <span>진주시 보도자료</span>
+                    <span><a class="text-link text-link--quiet" href="posts/ex-jinju-ilho-station.html">상세 보기 →</a> <a class="text-link text-link--quiet" href="https://www.jinju.go.kr/00019/00043.web?amode=view&amp;gcode=1004&amp;idx=39624151" target="_blank" rel="noopener">진주시 안내 ↗</a></span>
+                  </div>
+                </article>
+
+        <article class="acard" id="ex-palette-gimhae-2026" data-type="exhibition" data-region="gyeongsang" data-city="gimhae" data-status="current">
+                  <figure class="plate plate--4x3 plate--sm plate--bare">
+                    <a class="plate-link" href="posts/ex-palette-gimhae-2026.html" aria-label="김해작가 릴레이전 〈팔레트 김해 2026〉 상세 페이지"><div class="plate__canvas">
+                      <span class="plate__meta plate__meta--top"><span class="plate__no">Exhibition</span></span>
+                      <div class="plate__mat">
+                        <div class="plate__ph">
+                          <span class="plate__mark" aria-hidden="true"></span>
+                          <p class="plate__title">전시 이미지</p>
+                        </div>
+                      </div>
+                    </div>
+                  </a></figure>
+                  <div class="acard-top">
+                    <span class="status status--live">진행 중</span>
+                    <span class="src src--official">공식 자료</span>
+                  </div>
+                  <p class="kicker"><span class="k-cat">Exhibition</span><span class="k-sep">/</span><span>김해시립김영원미술관 · 김해</span></p>
+                  <h3><a href="posts/ex-palette-gimhae-2026.html">김해작가 릴레이전 〈팔레트 김해 2026〉</a></h3>
+                  <p class="acard-deck">공모로 선정된 김해 지역 작가 25명이 5개 회차로 나눠 회화·조각·사진·영상 등을 선보이는 릴레이 전시. 김해시립김영원미술관 제1전시실(B5층)에서 열린다.</p>
+                  <p class="ex-meta"><strong>2026. 11. 17 ~ 2027. 2. 21</strong> · 제1전시실(B5층)</p>
+                  <div class="acard-foot">
+                    <span>공식 홈페이지</span>
+                    <span><a class="text-link text-link--quiet" href="posts/ex-palette-gimhae-2026.html">상세 보기 →</a> <a class="text-link text-link--quiet" href="https://gma.ghct.or.kr/board/detail/exhibitions-current/15" target="_blank" rel="noopener">미술관 안내 ↗</a></span>
+                  </div>
+                </article>
+
+        <article class="acard" id="ex-earth-code" data-type="exhibition" data-region="gyeongsang" data-city="gimhae" data-status="current">
+                  <figure class="plate plate--4x3 plate--sm plate--bare">
+                    <a class="plate-link" href="posts/ex-earth-code.html" aria-label="인터렉티브 체험전 EARTH CODE: 물질의 파동과 마음의 공명 상세 페이지"><div class="plate__canvas">
+                      <span class="plate__meta plate__meta--top"><span class="plate__no">Exhibition</span></span>
+                      <div class="plate__mat">
+                        <div class="plate__ph">
+                          <span class="plate__mark" aria-hidden="true"></span>
+                          <p class="plate__title">전시 이미지</p>
+                        </div>
+                      </div>
+                    </div>
+                  </a></figure>
+                  <div class="acard-top">
+                    <span class="status status--live">진행 중</span>
+                    <span class="src src--official">공식 자료</span>
+                  </div>
+                  <p class="kicker"><span class="k-cat">Exhibition</span><span class="k-sep">/</span><span>김해서부문화센터 스페이스 가율 · 김해</span></p>
+                  <h3><a href="posts/ex-earth-code.html">인터렉티브 체험전 EARTH CODE: 물질의 파동과 마음의 공명</a></h3>
+                  <p class="acard-deck">흙과 숨결, 실과 인공지능이 신체와 만나 일으키는 감각의 울림을 살피는 인터랙티브 체험전. 신용운·최재필·이서정·이경철 4인의 작품을 보고 듣고 만지며 교감한다.</p>
+                  <p class="ex-meta"><strong>2026. 12. 19 ~ 2027. 2. 28</strong> · 김해서부문화센터 스페이스 가율</p>
+                  <div class="acard-foot">
+                    <span>공식 홈페이지</span>
+                    <span><a class="text-link text-link--quiet" href="posts/ex-earth-code.html">상세 보기 →</a> <a class="text-link text-link--quiet" href="https://wgcc.ghct.or.kr/home/main" target="_blank" rel="noopener">센터 안내 ↗</a></span>
+                  </div>
+                </article>
+
+        <article class="acard is-ended" id="ex-collection-2026" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-collection-2026.html" aria-label="《2026 창원문화재단 컬렉션展》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 09</span></span>
@@ -444,7 +584,7 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-art-g-2026" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-art-g-2026" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-art-g-2026.html" aria-label="아트G 2026 · 제13회 아트글로벌&amp;경남 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 10</span></span>
@@ -469,7 +609,7 @@
                   </div>
         </article>
 
-        <article class="acard is-ended" id="ex-sinjin-16" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-sinjin-16" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-sinjin-16.html" aria-label="《제16회 창원신진작가 초대전》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 11</span></span>
@@ -494,7 +634,7 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-hallucinations" data-type="exhibition" data-region="gyeongnam" data-city="changwon" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-hallucinations" data-type="exhibition" data-region="gyeongsang" data-city="changwon" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-hallucinations.html" aria-label="《환영들: 렌즈, 눈, 스크린》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">Image 12</span></span>
@@ -519,7 +659,7 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-tongyeong-byeolgok" data-type="exhibition" data-region="gyeongnam" data-city="tongyeong" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-tongyeong-byeolgok" data-type="exhibition" data-region="gyeongsang" data-city="tongyeong" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-tongyeong-byeolgok.html" aria-label="이봉관 《통영별곡2026》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">IG 03</span></span>
@@ -544,7 +684,7 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-courage" data-type="exhibition" data-region="gyeongnam" data-city="jinju" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-courage" data-type="exhibition" data-region="gyeongsang" data-city="jinju" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-courage.html" aria-label="《나를 보여주는 용기》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">IG 04</span></span>
@@ -568,7 +708,7 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-sea-of-ink" data-type="exhibition" data-region="gyeongnam" data-city="geoje" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-sea-of-ink" data-type="exhibition" data-region="gyeongsang" data-city="geoje" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm">
                     <a class="plate-link" href="posts/ex-sea-of-ink.html" aria-label="녹산 구자옥 초대전 《먹빛의 바다》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">IG 05</span></span>
@@ -592,7 +732,7 @@
                   </div>
                 </article>
 
-        <article class="acard is-ended" id="ex-seongjang-byeonhwa" data-type="exhibition" data-region="gyeongnam" data-city="sancheong" data-status="ended" hidden>
+        <article class="acard is-ended" id="ex-seongjang-byeonhwa" data-type="exhibition" data-region="gyeongsang" data-city="sancheong" data-status="ended" hidden>
                   <figure class="plate plate--4x3 plate--sm plate--bare">
                     <a class="plate-link" href="posts/ex-seongjang-byeonhwa.html" aria-label="최문선 여섯 번째 개인전 《생성 변화, 소멸》 상세 페이지"><div class="plate__canvas">
                       <span class="plate__meta plate__meta--top"><span class="plate__no">IG 06</span></span>
@@ -618,59 +758,32 @@
                   </div>
                 </article>
 
+        <article class="acard is-ended" id="ex-cheongapnyeong" data-type="exhibition" data-region="gyeongsang" data-city="jinju" data-status="ended" hidden>
+                  <figure class="plate plate--4x3 plate--sm">
+                    <a class="plate-link" href="posts/ex-cheongapnyeong.html" aria-label="진주시립이성자미술관 지역작가 초대전 《한글의 빛 : 천갑녕》 상세 페이지"><div class="plate__canvas">
+                      <span class="plate__meta plate__meta--top"><span class="plate__no">Exhibition</span></span>
+                      <div class="plate__mat plate__mat--filled">
+                        <img class="plate__img" src="assets/posters/jinju-cheongapnyeong.jpg" alt="《한글의 품: 천갑녕》 공식 포스터 ⓒ 진주시립이성자미술관" width="1072" height="1516" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    </a><figcaption class="plate__caption"><span><b>공식 포스터</b> ⓒ 진주시립이성자미술관 · 《한글의 빛 : 천갑녕》</span><span class="cap-right"><a href="https://www.jinju.go.kr/00019/00043.web?amode=view&amp;gcode=1004&amp;idx=39624256" target="_blank" rel="noopener">진주시 보도자료 ↗</a></span></figcaption>
+                  </figure>
+                  <div class="acard-top">
+                    <span class="status status--ended">종료</span>
+                    <span class="src src--official">공식 자료</span>
+                  </div>
+                  <p class="kicker"><span class="k-cat">Exhibition</span><span class="k-sep">/</span><span>진주시립이성자미술관 기획전시실 · 진주</span></p>
+                  <h3><a href="posts/ex-cheongapnyeong.html">진주시립이성자미술관 지역작가 초대전 《한글의 빛 : 천갑녕》</a></h3>
+                  <p class="acard-deck">한글서예가 솔뫼 천갑녕의 초대전. 자작시와 글씨, 동서양의 명언과 시를 재해석한 작품 40여 점과 대표작 〈진주팔경가〉를 선보였다.</p>
+                  <p class="ex-meta"><strong>2026. 12. 8 ~ 12. 31</strong> · 진주시립이성자미술관 기획전시실</p>
+                  <div class="acard-foot">
+                    <span>진주시 보도자료</span>
+                    <span><a class="text-link text-link--quiet" href="posts/ex-cheongapnyeong.html">상세 보기 →</a> <a class="text-link text-link--quiet" href="https://www.jinju.go.kr/00019/00043.web?amode=view&amp;gcode=1004&amp;idx=39624256" target="_blank" rel="noopener">진주시 안내 ↗</a></span>
+                  </div>
+                </article>
+
       </div>
 
-    </div>
-  </section>
-
-  <section class="p-section">
-    <div class="wrap">
-      <!-- 경남 곳곳 진행 중 -->
-            <div class="more-ex">
-              <div class="more-ex-head">
-                <h3>경남 곳곳 · 이번 주 진행 중</h3>
-                <p>경상남도 문화예술 정보플랫폼 ‘경남 예술집’에 등록된 전시 중입니다. 각 항목을 누르면 포아츠 상세 페이지로 이어지며, 원문 링크는 상세 페이지에서 확인할 수 있습니다.</p>
-              </div>
-              <ul class="more-ex-list">
-                <li class="more-ex-item">
-                  <a href="posts/ex-welcome-residency.html">
-                    <span class="me-date">12.21 ~ 1.10</span>
-                    <span class="me-title">웰컴레지던시 기획전시 [작은 사물들의 체류: 횡단하는 매체]<span class="me-venue">김해 · 웰컴레지던시 갤러리 무계 · 10:00-18:00 (월-금)</span></span>
-                    <span class="me-tag"><span class="status status--live">진행 중</span></span>
-                  </a>
-                </li>
-                <li class="more-ex-item">
-                  <a href="posts/ex-museum-namhae.html">
-                    <span class="me-date">12.18 ~ 1.31</span>
-                    <span class="me-title">뮤지엄남해 재개관 기념 초대전 「남해미술」<span class="me-venue">남해 · 뮤지엄남해 · 09:00-18:00</span></span>
-                    <span class="me-tag"><span class="status status--live">진행 중</span></span>
-                  </a>
-                </li>
-                <li class="more-ex-item">
-                  <a class="has-thumb" href="posts/ex-jinju-ilho-station.html">
-                    <span class="me-thumb"><img src="assets/posters/jinju-ilho-station.jpg" alt="《진주, 시간을 걷다》 공식 포스터 ⓒ 진주시 문화시설사업소" width="1600" height="1128" loading="lazy" decoding="async"></span>
-                    <span class="me-date">12.01 ~ 2.28</span>
-                    <span class="me-title">일호광장 진주역 기획전 [진주, 시간을 걷다]<span class="me-venue">진주 · 일호광장 진주역 기획전시실 · 10:00-18:00</span></span>
-                    <span class="me-tag"><span class="status status--live">진행 중</span></span>
-                  </a>
-                </li>
-                <li class="more-ex-item">
-                  <a href="posts/ex-palette-gimhae-2026.html">
-                    <span class="me-date">11.17 ~ 2.21</span>
-                    <span class="me-title">김해작가 릴레이전 〈팔레트 김해 2026〉<span class="me-venue">김해 · 김해시립김영원미술관 제1전시실 · 10:00-18:00</span></span>
-                    <span class="me-tag"><span class="status status--live">진행 중</span></span>
-                  </a>
-                </li>
-                <li class="more-ex-item">
-                  <a href="posts/ex-earth-code.html">
-                    <span class="me-date">12.19 ~ 2.28</span>
-                    <span class="me-title">인터렉티브 체험전 EARTH CODE: 물질의 파동과 마음의 공명<span class="me-venue">김해 · 김해서부문화센터 스페이스 가율</span></span>
-                    <span class="me-tag"><span class="status status--live">진행 중</span></span>
-                  </a>
-                </li>
-              </ul>
-              <p class="plate-credit">목록의 전시 포스터는 공식 기관 페이지에 공개된 이미지를 인용했습니다. ⓒ 진주시 · <a href="https://www.jinju.go.kr/00019/00043.web?amode=view&amp;gcode=1004&amp;idx=39625073" target="_blank" rel="noopener">진주시 보도자료 ↗</a></p>
-            </div>
     </div>
   </section>
 
@@ -719,7 +832,7 @@
           <li><a href="news.html">뉴스 · News</a></li>
           <li><a href="calls.html">공모·지원 · Open Calls</a></li>
           <li><a href="calendar.html">달력 · Calendar</a></li>
-          <li><a href="archive.html">아카이브 · Archive</a></li>
+          <li><a href="archive.html">뉴스레터 · Newsletter</a></li>
         </ul>
       </div>
       <div>
@@ -753,6 +866,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=20270102a"></script>
+<script src="script.js?v=20270102b"></script>
 </body>
 </html>

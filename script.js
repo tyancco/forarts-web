@@ -190,9 +190,9 @@
       state.region = r && findBtn(regionBtns, 'data-filter-region', r) ? r : 'all';
       var c = params.get('city');
       if (c && cityBtns.length && findBtn(cityBtns, 'data-filter-city', c)) {
-        if (state.region === 'all' || state.region === 'gyeongnam') {
+        if (state.region === 'all' || state.region === 'gyeongsang') {
           state.city = c;
-          if (c !== 'all' && state.region === 'all') state.region = 'gyeongnam';
+          if (c !== 'all' && state.region === 'all') state.region = 'gyeongsang';
         }
       }
       var st = params.get('status');
@@ -200,7 +200,7 @@
     }
 
     function apply() {
-      var showCities = cityBtns.length > 0 && (state.region === 'all' || state.region === 'gyeongnam');
+      var showCities = cityBtns.length > 0 && (state.region === 'all' || state.region === 'gyeongsang');
       if (!showCities) state.city = 'all';
       if (cityRow) cityRow.hidden = !showCities;
 
@@ -234,13 +234,13 @@
         setCount(b, n);
       });
 
-      // 시·군 칩 건수: 경남 카드만 대상으로 현재 상태 탭 기준(지역·시·군 선택은 제외)
+      // 시·군 칩 건수: 경상 권역 카드만 대상으로 현재 상태 탭 기준(지역·시·군 선택은 제외)
       cityBtns.forEach(function (b) {
         var key = b.getAttribute('data-filter-city');
         var n = 0;
         items.forEach(function (item) {
           if (!matchesType(item)) return;
-          if (item.getAttribute('data-region') !== 'gyeongnam') return;
+          if (item.getAttribute('data-region') !== 'gyeongsang') return;
           if (state.status !== 'all' && !matchesStatus(item, state.status)) return;
           if (key === 'all' || item.getAttribute('data-city') === key) n += 1;
         });
@@ -332,7 +332,7 @@
       b.addEventListener('click', function () {
         var c = b.getAttribute('data-filter-city');
         state.city = c;
-        if (state.region === 'all') state.region = 'gyeongnam';
+        if (state.region === 'all') state.region = 'gyeongsang';
         apply();
       });
     });
